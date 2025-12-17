@@ -1,0 +1,402 @@
+:root {
+    --primary-color: #1a252f;
+    --accent-color: #d35400;
+    --bg-color: #eceff1;
+    --white: #ffffff;
+    --danger: #c0392b;
+    --success: #27ae60;
+    --dark-text-on-primary: #ecf0f1;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    overflow-x: hidden; 
+}
+
+/* =========================================
+   1. PANTALLA DE CARGA
+   ========================================= */
+.loader-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #ffffff;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-out, visibility 0.5s;
+}
+
+.loader-container.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.loader-dots div {
+    width: 15px; height: 15px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    animation: bounce 0.6s infinite alternate;
+}
+
+.loader-dots div:nth-child(2) {
+    animation-delay: 0.2s;
+    background-color: var(--primary-color);
+}
+
+.loader-dots div:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-15px); }
+}
+
+.hidden-opacity { opacity: 0; }
+.visible-opacity { opacity: 1; transition: opacity 0.8s ease-in; }
+
+
+/* =========================================
+   2. ESTILOS BASE (MOVIL)
+   ========================================= */
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--white);
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    padding-bottom: 80px; 
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   3. DISEÑO DE ESCRITORIO (PC)
+   ========================================= */
+@media (min-width: 900px) {
+    body {
+        background: linear-gradient(135deg, #e0e0e0 0%, #cfd8dc 100%);
+        height: 100vh; 
+        overflow: hidden; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+    }
+
+    .app-container {
+        max-width: 1100px;
+        width: 90%;
+        height: 90vh; 
+        min-height: auto;
+        border-radius: 20px;
+        padding: 0;
+        
+        display: grid;
+        grid-template-columns: 380px minmax(0, 1fr); 
+        grid-template-rows: 100%;
+        
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        overflow: hidden; 
+        background: white;
+    }
+
+    /* --- COLUMNA IZQUIERDA --- */
+    .left-column {
+        background-color: var(--primary-color);
+        color: var(--dark-text-on-primary);
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto; 
+        scrollbar-width: none;
+    }
+
+    .carousel-wrapper {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        margin-bottom: 20px;
+        flex-shrink: 0;
+    }
+
+    .profile-section { padding-top: 10px; }
+    .profile-section .info-title h1 { color: var(--white); font-size: 1.8rem; margin-bottom: 5px;}
+    .profile-section .info-subtitle { color: #bdc3c7; margin-bottom: 10px;}
+    .profile-section small { color: #95a5a6 !important; }
+    
+    .action-bar { color: var(--white) !important; margin-top: 20px !important; }
+    
+    .logo-circle {
+        border: 4px solid var(--primary-color);
+        width: 90px; height: 90px;
+        margin-top: -55px;
+    }
+
+    /* --- COLUMNA DERECHA --- */
+    .menu-section {
+        background-color: #fff;
+        padding: 40px;
+        overflow-y: auto; 
+        height: 100%; 
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .category-wrapper {
+        background: var(--white);
+        border: 1px solid #eee;
+        border-radius: 8px;
+        overflow: hidden;
+        flex-shrink: 0; 
+    }
+    
+    .category-header {
+        background: #f8f9fa;
+        padding: 18px 25px;
+        font-size: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .menu-section::-webkit-scrollbar { width: 10px; }
+    .menu-section::-webkit-scrollbar-track { background: #f1f1f1; }
+    .menu-section::-webkit-scrollbar-thumb { 
+        background-color: #bdc3c7; 
+        border-radius: 10px; 
+        border: 2px solid #f1f1f1;
+    }
+    .menu-section::-webkit-scrollbar-thumb:hover { background-color: #95a5a6; }
+}
+
+
+/* =========================================
+   4. COMPONENTES COMUNES
+   ========================================= */
+
+/* --- CARRUSEL --- */
+.carousel-container {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+@media (min-width: 900px) { .carousel-container { height: 240px; } }
+
+.carousel-container::-webkit-scrollbar { display: none; }
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    position: relative;
+}
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.3);
+    color: white;
+    border: none;
+    padding: 15px 10px;
+    cursor: pointer;
+    z-index: 5;
+    font-size: 1.2rem;
+    transition: background 0.3s;
+    backdrop-filter: blur(2px);
+}
+.carousel-btn:hover { background: rgba(0,0,0,0.6); }
+.carousel-btn.prev { left: 0; border-radius: 0 5px 5px 0; }
+.carousel-btn.next { right: 0; border-radius: 5px 0 0 5px; }
+
+/* --- BADGE ESTADO --- */
+.status-badge {
+    position: absolute;
+    bottom: 15px; right: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: white; font-weight: bold; font-size: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    z-index: 10;
+    text-transform: uppercase; letter-spacing: 1px;
+}
+.status-open { background-color: var(--success); }
+.status-closed { background-color: var(--danger); }
+
+/* --- PERFIL --- */
+.profile-section { text-align: center; padding: 20px; }
+.logo-circle {
+    width: 80px; height: 80px;
+    background: #fff;
+    border-radius: 50%;
+    margin: -60px auto 10px;
+    position: relative;
+    border: 4px solid var(--white);
+    overflow: hidden; z-index: 10;
+    display: flex; justify-content: center; align-items: center;
+}
+.logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+.action-bar i { 
+    transition: transform 0.2s, color 0.2s; 
+}
+.action-bar i:hover { 
+    color: var(--accent-color); 
+    transform: scale(1.2); 
+}
+
+/* --- MENU ITEMS --- */
+.category-header {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 0.9rem;
+    transition: background 0.2s;
+}
+.category-header:hover { background: #e9ecef; }
+
+.category-content { display: none; animation: slideDown 0.3s ease; }
+.category-content.active { display: block; }
+
+.menu-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+.menu-item:hover { background: #fafafa; }
+.menu-item:last-child { border-bottom: none; }
+
+.item-main { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.item-info h3 { margin: 0 0 5px; font-size: 1rem; }
+.item-desc { font-size: 0.85rem; color: #7f8c8d; line-height: 1.3; margin-bottom: 5px;}
+.item-price { font-weight: 700; color: var(--accent-color); font-size: 1rem;}
+
+.item-options {
+    display: none;
+    margin-top: 10px;
+    padding: 15px;
+    background: #fcfcfc;
+    border: 1px dashed #ddd;
+    border-radius: 6px;
+}
+.item-options.show { display: block; }
+
+.option-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid #eee;
+}
+.option-row:last-child { border-bottom: none; }
+
+.btn-add {
+    background: var(--primary-color); color: white;
+    border: none; padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer; font-size: 0.8rem; font-weight: 600;
+    transition: all 0.2s;
+}
+.btn-add:hover { background: var(--accent-color); }
+.btn-add:active { transform: scale(0.95); }
+.btn-add:disabled { background: #ccc; cursor: not-allowed; }
+
+/* --- CARRITO & FAB --- */
+.cart-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(2px);
+    z-index: 99; display: none;
+}
+.cart-overlay.active { display: block; }
+
+.cart-sidebar {
+    position: fixed; top: 0; left: 0; height: 100%; width: 320px; max-width: 85%;
+    background: white; z-index: 100;
+    transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; flex-direction: column;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.15);
+}
+.cart-sidebar.active { transform: translateX(0); }
+
+.cart-header {
+    background: var(--primary-color); color: white;
+    padding: 20px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 1.1rem;
+}
+.cart-items-container { flex: 1; overflow-y: auto; padding: 15px; }
+
+.cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px; border-bottom: 1px solid #eee; background: #fafafa;
+    border-radius: 6px; margin-bottom: 10px;
+}
+.cart-item-name { font-weight: bold; display: block; margin-bottom: 5px; font-size: 0.9rem;}
+.cart-item-price { color: var(--accent-color); font-weight: bold; font-size: 0.9rem;}
+
+.qty-controls {
+    display: flex; align-items: center; gap: 5px;
+    background: white; padding: 2px; border-radius: 20px;
+    border: 1px solid #eee;
+}
+.qty-btn {
+    width: 24px; height: 24px; border-radius: 50%; border: none;
+    background: #f0f0f0; color: var(--primary-color); font-weight: bold;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+}
+.qty-btn:hover { background: #e0e0e0; }
+.qty-val { font-weight: bold; min-width: 20px; text-align: center; font-size: 0.9rem; }
+
+.cart-total-section {
+    padding: 20px; border-top: 1px solid #ddd; background: #fff;
+    font-weight: 800; font-size: 1.2rem; color: var(--primary-color);
+    display: flex; justify-content: space-between;
+}
+.btn-checkout {
+    width: 90%; margin: 0 auto 20px;
+    background: var(--success); color: white; border: none;
+    padding: 15px; font-size: 1rem; font-weight: bold;
+    cursor: pointer; border-radius: 8px;
+    transition: background 0.2s;
+}
+.btn-checkout:hover { background: #219653; }
+
+/* FAB (Floating Action Button) */
+.fab-cart {
+    position: fixed; bottom: 30px; left: 30px;
+    width: 60px; height: 60px;
+    background: var(--accent-color); color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 15px rgba(211, 84, 0, 0.4);
+    cursor: pointer; z-index: 90; transition: transform 0.2s;
+}
+.fab-cart:hover { transform: scale(1.05); }
+
+.cart-count {
+    position: absolute; top: -2px; right: -2px;
+    background: var(--danger); color: white;
+    font-size: 0.75rem; font-weight: bold;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--accent-color);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

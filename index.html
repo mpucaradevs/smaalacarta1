@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamburgueseria</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="loader" class="loader-container">
+        <div class="loader-dots">
+            <div></div><div></div><div></div>
+        </div>
+    </div>
+
+    <div class="app-container hidden-opacity" id="app">
+        </div>
+
+    <div class="cart-overlay" onclick="alternarCarrito()"></div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <i class="fas fa-times" style="cursor:pointer" onclick="alternarCarrito()"></i>
+        </div>
+        <div class="cart-items-container" id="cartItems">
+            <p style="text-align:center; color:#999; margin-top:20px">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-total-section">
+            <span>Total:</span>
+            <span id="cartTotal">$0</span>
+        </div>
+        <button class="btn-checkout" onclick="finalizarPedido()">Confirmar Pedido</button>
+    </div>
+
+    <div class="fab-cart" onclick="alternarCarrito()">
+        <i class="fas fa-shopping-basket" style="font-size: 1.5rem;"></i>
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

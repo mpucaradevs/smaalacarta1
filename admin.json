@@ -1,0 +1,89 @@
+{
+  "restaurante": {
+    "nombre": "Hamburgueseria",
+    "subtitulo": "Las mejores hamburguesas de San Martin de los Andes",
+    "urlLogo": "./media/hamburgueserialogo.jpg",
+    "whatsapp": "5492944368764", 
+    "telefono": "0294154368764",
+    "carrusel": [
+      "./media/hamburgueseria1.jpg",
+      "./media/hamburgueseria2.jpg",
+      "./media/hamburgueseria3.jpg"
+    ],
+    "horarios": {
+      "apertura": "11:00",
+      "cierre": "23:59"
+    }
+  },
+  "menu": [
+    {
+      "titulo": "Empanadas",
+      "subtitulo": "Las clásicas fritas",
+      "tipo": "simple",
+      "productos": [
+        { "nombre": "Carne Cuchillo", "descripcion": "Jugosa c/ aceitunas", "precio": 1200 },
+        { "nombre": "Jamón y Queso", "descripcion": "Mix de quesos", "precio": 1100 },
+        { "nombre": "Humita", "descripcion": "Estilo norteño", "precio": 1100 }
+      ]
+    },
+    {
+      "titulo": "Pizzas",
+      "subtitulo": "Estilo Napolitano",
+      "tipo": "complejo",
+      "productos": [
+        { 
+          "nombre": "Muzzarella", 
+          "descripcion": "Salsa, muzzarella, orégano",
+          "precioBase": 0,
+          "opciones": [
+            { "nombre": "Individual", "precio": 4500 },
+            { "nombre": "Grande", "precio": 7800 }
+          ]
+        },
+        { 
+          "nombre": "Napolitana", 
+          "descripcion": "Rodajas de tomate y ajo",
+          "precioBase": 0,
+          "opciones": [
+            { "nombre": "Individual", "precio": 4900 },
+            { "nombre": "Grande", "precio": 8200 }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Guarniciones",
+      "subtitulo": "Para acompañar",
+      "tipo": "complejo",
+      "productos": [
+        { 
+          "nombre": "Papas Fritas", 
+          "descripcion": "Crocantes y doradas",
+          "precioBase": 7000,
+          "opciones": [
+            { "nombre": "Basicas", "precio": 7800 },
+            { "nombre": "Cheddar", "precio": 4500 },
+            { "nombre": "A la Caballo", "precio": 12000 }
+          ]
+        },
+        { 
+          "nombre": "Ensaladas", 
+          "descripcion": "Frescas del día",
+          "precioBase": 0,
+          "opciones": [
+            { "nombre": "Rusa", "precio": 4900 },
+            { "nombre": "Criolla", "precio": 8200 }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Bebidas",
+      "tipo": "simple",
+      "productos": [
+        { "nombre": "Coca Cola 1.5L", "precio": 2500 },
+        { "nombre": "Cerveza IPA", "precio": 3500 }
+      ]
+    }
+  ]
+}
